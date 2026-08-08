@@ -1,0 +1,305 @@
+﻿<UserControl x:Class="Axon.UI.Views.SettingsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             Background="{DynamicResource AppBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}"
+             FontFamily="{DynamicResource AppFont}" FlowDirection="RightToLeft">
+
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+
+    <!-- ScrollBar for content area -->
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <Grid Margin="24">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Header Section -->
+                <StackPanel Grid.Row="0" Margin="0,0,0,24">
+                    <TextBlock Text="{Binding Title}" FontSize="32" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,0,8" />
+                    <TextBlock Text="{DynamicResource SettingsDesc}" FontSize="16" Foreground="{DynamicResource TextSecondaryBrush}" />
+                </StackPanel>
+
+                <!-- Tabbed Interface -->
+                <Border Grid.Row="1" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,0,0,1" Margin="0,0,0,24">
+                    <StackPanel Orientation="Horizontal">
+                        <Border BorderBrush="#d90429" BorderThickness="0,0,0,2" Padding="4,0,4,12" Margin="0,0,24,0">
+                            <TextBlock Text="{DynamicResource StoreProfileTab}" Foreground="#EF4444" FontWeight="Bold" />
+                        </Border>
+                        <TextBlock Text="{DynamicResource PaymentGatewaysTab}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,24,0" Cursor="Hand" />
+                        <TextBlock Text="{DynamicResource TaxRulesTab}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,24,0" Cursor="Hand" />
+                        <TextBlock Text="{DynamicResource IntegrationSettingsTab}" Foreground="{DynamicResource TextSecondaryBrush}" Cursor="Hand" />
+                    </StackPanel>
+                </Border>
+
+                <!-- Form Layout Grid -->
+                <Grid Grid.Row="2">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="2*" />
+                        <ColumnDefinition Width="24" />
+                        <ColumnDefinition Width="1*" />
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Main Form Column -->
+                    <StackPanel Grid.Column="0">
+                        <!-- General Information Card -->
+                        <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="24" Margin="0,0,0,24">
+                            <StackPanel>
+                                <Border BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,16">
+                                    <TextBlock Text="{DynamicResource GeneralInformationLabel}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                </Border>
+
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="16"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Legal Store Name -->
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+                                        <TextBlock Text="{DynamicResource LegalStoreNameLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                        <TextBox Text="{Binding LegalStoreName}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="1" />
+                                    </StackPanel>
+
+                                    <!-- Display Name -->
+                                    <StackPanel Grid.Row="2" Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource DisplayNameLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                        <TextBox Text="{Binding DisplayName}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="1" />
+                                    </StackPanel>
+
+                                    <!-- Registration Number -->
+                                    <StackPanel Grid.Row="2" Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource RegistrationNumberLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                        <TextBox Text="{Binding RegistrationNumber}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="1" FontFamily="Consolas" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Contact & Location Card -->
+                        <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="24">
+                            <StackPanel>
+                                <Border BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,16">
+                                    <TextBlock Text="{DynamicResource LocationContactLabel}" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                </Border>
+
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="16"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="16"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="16" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Primary Address -->
+                                    <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+                                        <TextBlock Text="{DynamicResource PrimaryAddressLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                        <TextBox Text="{Binding PrimaryAddress}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="1" />
+                                    </StackPanel>
+
+                                    <!-- City -->
+                                    <StackPanel Grid.Row="2" Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource CityLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                        <TextBox Text="{Binding City}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="1" />
+                                    </StackPanel>
+
+                                    <!-- State & Postal -->
+                                    <Grid Grid.Row="2" Grid.Column="2">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="16" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <StackPanel Grid.Column="0">
+                                            <TextBlock Text="{DynamicResource StateProvLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                            <TextBox Text="{Binding State}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="1" />
+                                        </StackPanel>
+                                        <StackPanel Grid.Column="2">
+                                            <TextBlock Text="{DynamicResource PostalLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                            <TextBox Text="{Binding Postal}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" materialDesign:TextFieldAssist.DecorationVisibility="Hidden" BorderThickness="1" FontFamily="Consolas" />
+                                        </StackPanel>
+                                    </Grid>
+
+                                    <!-- Support Email -->
+                                    <StackPanel Grid.Row="4" Grid.Column="0">
+                                        <TextBlock Text="{DynamicResource SupportEmailLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                        <Border Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <materialDesign:PackIcon Kind="Email" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                <TextBox Grid.Column="1" Text="{Binding SupportEmail}" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" Background="Transparent" />
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+
+                                    <!-- Support Phone -->
+                                    <StackPanel Grid.Row="4" Grid.Column="2">
+                                        <TextBlock Text="{DynamicResource SupportPhoneLabel}" FontSize="12" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,8"/>
+                                        <Border Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="4" Padding="8">
+                                            <Grid>
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <materialDesign:PackIcon Kind="Phone" Foreground="{DynamicResource TextSecondaryBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                                                <TextBox Grid.Column="1" Text="{Binding SupportPhone}" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" Background="Transparent" FontFamily="Consolas" />
+                                            </Grid>
+                                        </Border>
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+
+                    <!-- Secondary Info Column -->
+                    <StackPanel Grid.Column="2">
+                        <!-- User & Role Management Card -->
+                        <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="24" Margin="0,0,0,24">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,16">
+                                    <TextBlock Text="إدارة المستخدمين والأدوار (Users &amp; Roles)" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}" VerticalAlignment="Center"/>
+                                    <Button Command="{Binding OpenAddUserDialogCommand}" Content="إضافة مستخدم جديد" Background="#EF4444" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" HorizontalAlignment="Right" Padding="12,4"/>
+                                </Grid>
+
+                                <DataGrid ItemsSource="{Binding Users}" AutoGenerateColumns="False" IsReadOnly="True" Background="Transparent" RowBackground="#0D0D12" AlternatingRowBackground="#181818" GridLinesVisibility="None" HeadersVisibility="Column" BorderThickness="0" MaxHeight="220" Margin="0,0,0,12">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="اسم المستخدم" Binding="{Binding Username}" Foreground="{DynamicResource TextPrimaryBrush}" FontWeight="Bold" Width="*"/>
+                                        <DataGridTextColumn Header="الدور / الصلاحيات" Binding="{Binding RoleName}" Foreground="#4ADE80" FontWeight="SemiBold" Width="*"/>
+                                        <DataGridTemplateColumn Header="الحالة" Width="100">
+                                            <DataGridTemplateColumn.CellTemplate>
+                                                <DataTemplate>
+                                                    <Border Background="#052e16" CornerRadius="4" Padding="6,2" HorizontalAlignment="Center">
+                                                        <TextBlock Text="نشط" Foreground="#4ADE80" FontSize="11" FontWeight="Bold"/>
+                                                    </Border>
+                                                </DataTemplate>
+                                            </DataGridTemplateColumn.CellTemplate>
+                                        </DataGridTemplateColumn>
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- SQL Server Database Configuration Card -->
+                        <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="24">
+                            <StackPanel>
+                                <Border BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,8" Margin="0,0,0,16">
+                                    <TextBlock Text="إعدادات قاعدة البيانات (SQL Server)" FontSize="18" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                                </Border>
+
+                                <CheckBox Content="تفعيل الوضع المتقدم (سلسلة اتصال مخصصة كاملة / Connection String)" IsChecked="{Binding IsAdvancedMode}" Foreground="{DynamicResource TextSecondaryBrush}" Margin="0,0,0,16"/>
+
+                                <!-- Standard Mode Inputs -->
+                                <StackPanel Margin="0,0,0,12">
+                                    <StackPanel.Style>
+                                        <Style TargetType="StackPanel">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding IsAdvancedMode}" Value="True">
+                                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </StackPanel.Style>
+                                    
+                                    <TextBlock Text="اسم السيرفر (Server Name)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,6"/>
+                                    <TextBox Text="{Binding ServerName, UpdateSourceTrigger=PropertyChanged}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" Margin="0,0,0,12" />
+
+                                    <TextBlock Text="اسم قاعدة البيانات (Database Name)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,6"/>
+                                    <TextBox Text="{Binding DatabaseName, UpdateSourceTrigger=PropertyChanged}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" Margin="0,0,0,16" />
+                                </StackPanel>
+
+                                <!-- Advanced Mode Connection String Input -->
+                                <StackPanel Visibility="{Binding IsAdvancedMode, Converter={StaticResource BooleanToVisibilityConverter}}" Margin="0,0,0,16">
+                                    <TextBlock Text="سلسلة الاتصال المباشرة (Full Connection String)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,6"/>
+                                    <TextBox Text="{Binding FullConnectionString, UpdateSourceTrigger=PropertyChanged}" Background="{DynamicResource CardInnerBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Padding="12,8" Margin="0,0,0,12" TextWrapping="Wrap" MinHeight="60"/>
+
+                                    <TextBlock Text="نماذج الاتصال السريعة (Sample Presets):" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="11" Margin="0,4,0,6"/>
+                                    <WrapPanel Margin="0,0,0,12">
+                                        <Button Command="{Binding SetLocalExpressSampleCommand}" Content="مثال 1: سيرفر محلي (SQLEXPRESS)" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextSecondaryBrush}" Padding="8,4" FontSize="11" Margin="0,0,8,4"/>
+                                        <Button Command="{Binding SetCloudDbSampleCommand}" Content="مثال 2: سيرفر سحابي (ASP.NET DB)" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextSecondaryBrush}" Padding="8,4" FontSize="11" Margin="0,0,0,4"/>
+                                    </WrapPanel>
+                                </StackPanel>
+
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,12">
+                                    <Button Command="{Binding TestDbConnectionCommand}" Content="اختبار الاتصال" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,8,0" Padding="12,4"/>
+                                    <Button Command="{Binding SaveDbConnectionCommand}" Content="حفظ الاتصال" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,8,0" Padding="12,4"/>
+                                    <Button Command="{Binding CreateAndMigrateDbCommand}" Content="إنشاء والترحيل" Background="#052e16" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" Padding="12,4"/>
+                                </StackPanel>
+
+                                <Border Visibility="{Binding IsDbStatusVisible, Converter={StaticResource BooleanToVisibilityConverter}}" CornerRadius="6" Padding="12" Margin="0,8,0,0" Background="#22104ae1" BorderBrush="#4d104ae1" BorderThickness="1">
+                                    <TextBlock Text="{Binding DbStatusMessage}" FontSize="12" Foreground="{DynamicResource TextPrimaryBrush}" TextWrapping="Wrap"/>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Grid>
+        </ScrollViewer>
+
+        <!-- Sticky Action Bar (Bottom) -->
+        <Border Grid.Row="1" Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="0,1,0,0" Padding="24">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                <Button Content="{DynamicResource DiscardChangesLabel}" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextPrimaryBrush}" Margin="0,0,16,0" Padding="24,8" />
+                <Button Command="{Binding SaveSettingsCommand}" Background="#EF4444" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" Padding="24,8">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="ContentSave" Margin="0,0,8,0" VerticalAlignment="Center"/>
+                        <TextBlock Text="{DynamicResource SaveChangesLabel}" VerticalAlignment="Center" FontWeight="SemiBold"/>
+                    </StackPanel>
+                </Button>
+            </StackPanel>
+        </Border>
+
+        <!-- Modal Overlay for Add New User -->
+        <Grid Visibility="{Binding IsAddUserDialogOpen, Converter={StaticResource BooleanToVisibilityConverter}}" Background="#80000000" Grid.RowSpan="2" Panel.ZIndex="1000">
+            <Border Background="{DynamicResource CardBgBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" CornerRadius="12" Width="440" HorizontalAlignment="Center" VerticalAlignment="Center" Padding="24">
+                <StackPanel>
+                    <Grid Margin="0,0,0,16">
+                        <TextBlock Text="إضافة مستخدم جديد وتحديد الصلاحية" FontSize="18" FontWeight="Bold" Foreground="{DynamicResource TextPrimaryBrush}"/>
+                        <Button Command="{Binding CloseAddUserDialogCommand}" Style="{StaticResource MaterialDesignFlatButton}" Foreground="{DynamicResource TextSecondaryBrush}" Padding="4" HorizontalAlignment="Right">
+                            <materialDesign:PackIcon Kind="Close"/>
+                        </Button>
+                    </Grid>
+
+                    <TextBlock Text="اسم المستخدم (Username)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,6"/>
+                    <TextBox Text="{Binding NewUsername, UpdateSourceTrigger=PropertyChanged}" Background="{DynamicResource AppBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Padding="12,8" Margin="0,0,0,16"/>
+
+                    <TextBlock Text="كلمة المرور (Password)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,6"/>
+                    <TextBox Text="{Binding NewUserPassword, UpdateSourceTrigger=PropertyChanged}" Background="{DynamicResource AppBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Padding="12,8" Margin="0,0,0,16"/>
+
+                    <TextBlock Text="حدد الدور / الصلاحية (Role)" Foreground="{DynamicResource TextSecondaryBrush}" FontSize="12" Margin="0,0,0,6"/>
+                    <ComboBox ItemsSource="{Binding Roles}" DisplayMemberPath="Name" SelectedItem="{Binding SelectedRole}" Background="{DynamicResource AppBgBrush}" Foreground="{DynamicResource TextPrimaryBrush}" BorderBrush="{DynamicResource CardBorderBrush}" BorderThickness="1" Padding="12,8" Margin="0,0,0,24"/>
+
+                    <Grid>
+                        <Button Command="{Binding CloseAddUserDialogCommand}" Content="إلغاء" Style="{StaticResource MaterialDesignOutlinedButton}" BorderBrush="{DynamicResource CardBorderBrush}" Foreground="{DynamicResource TextSecondaryBrush}" HorizontalAlignment="Left" Width="100"/>
+                        <Button Command="{Binding SaveUserCommand}" Content="حفظ المستخدم" Background="#EF4444" Foreground="{DynamicResource TextPrimaryBrush}" BorderThickness="0" HorizontalAlignment="Right" Width="130"/>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
